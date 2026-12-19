@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f9f8f4" />
+    <meta
+      name="description"
+      content="Shama Patwardhan, AI and Data Science undergraduate in Udupi, India. Explore her projects in document retrieval, language processing and personal safety."
+    />
+    <title>Shama Patwardhan — AI &amp; Data Science</title>
+    <link rel="icon" href="/crane.svg" />
+    <link rel="preload" href="/plate.webp" as="image" />
+    <link rel="stylesheet" href="/src/style.css" />
+    <link rel="stylesheet" href="/src/reading.css" />
+  </head>
+  <body>
+    <header>
+      <div class="wrap bar">
+        <a class="logo" href="#home"
+          ><img src="/crane.svg" width="43" height="40" alt="" />Shama<span>.</span></a
+        >
+        <nav id="nav" aria-label="Main">
+          <a href="#home" aria-current="location">Home</a><a href="#about">About</a
+          ><a href="#projects">Projects</a><a href="#achievements">Achievements</a
+          ><a href="#contact">Contact</a>
+        </nav>
+        <button class="btn black enter">
+          <i data-lucide="box"></i>3D World<i data-lucide="arrow-up-right"></i>
+        </button>
+        <button class="menu" aria-label="Navigation" aria-controls="nav" aria-expanded="false">
+          <i data-lucide="menu"></i>
+        </button>
+      </div>
+    </header>
+    <div class="edition" aria-hidden="true"><img src="/plate.webp" fetchpriority="high" alt="" /></div>
+    <main>
+      <section id="home">
+        <div class="wrap intro">
+          <div class="kicker">AI &amp; Data Science Undergraduate</div>
+          <h1>
+            <span>Shama</span> <span>Patwardhan<b>.</b></span>
+          </h1>
+          <p>
+            I build AI applications that help people find answers in documents, refine their writing and
+            protect personal data.
+          </p>
+          <div class="actions">
+            <a class="btn primary" href="#projects">View Projects<i data-lucide="arrow-down"></i></a>
+            <a class="btn border" href="/Shama-Patwardhan.pdf" download
+              >Resume<i data-lucide="download"></i
+            ></a>
+          </div>
+          <div class="connect">
+            <div class="social"></div>
+            <span class="place"><i data-lucide="map-pin"></i>Udupi, India</span>
+          </div>
+        </div>
+        <a class="scroll" href="#about"><span></span>Scroll to turn the page</a>
+      </section>
+      <section class="chapter wrap" id="about">
+        <div class="kicker">01 / About me</div>
+        <div class="bio">
+          <div>
+            <h2>Behind the work<b>.</b></h2>
+            <p>
+              I’m Shama, an Artificial Intelligence &amp; Data Science student in Udupi, Karnataka. I
+              work with Python, SQL and FastAPI to bring machine learning and natural language processing
+              into everyday tools.
+            </p>
+            <p>
+              I like questions I can test. Can a student trace an answer back to a page? Can a writer
+              shorten a paragraph and keep every citation intact? Those questions shaped two of my
+              projects.
+            </p>
+            <p>
+              Hackathons give me a place to research ideas with a team, learn new tools and explain what
+              we’ve built. Outside of code, I love reading and I’m a fan of <em>Attack on Titan</em>.
+            </p>
+            <button class="textlink enter">
+              <i data-lucide="box"></i>Explore my 3D world<i data-lucide="arrow-up-right"></i>
+            </button>
+          </div>
+          <div class="education">
+            <h3>Education</h3>
+            <ol id="school"></ol>
+          </div>
+        </div>
+        <div id="skills"></div>
+      </section>
+      <section class="chapter wrap" id="projects">
+        <div class="kicker">02 / Projects</div>
+        <h2>Selected work<b>.</b></h2>
+        <div id="grid"></div>
+        <details id="repos">
+          <summary>More on GitHub <span>+</span></summary>
+          <div></div>
+        </details>
+      </section>
+      <section class="chapter wrap" id="achievements">
+        <div class="kicker">03 / Achievements</div>
+        <h2>Beyond the classroom<b>.</b></h2>
+        <div id="wins"></div>
+      </section>
+      <section id="contact">
+        <div class="wrap">
+          <div class="kicker">04 / Contact</div>
+          <h2>Let’s talk<b>.</b></h2>
+          <a class="email" href="mailto:shama.patwardhan970@gmail.com"
+            >shama.patwardhan970@gmail.com <i data-lucide="arrow-up-right"></i
+          ></a>
+          <div class="connect">
+            <div class="social"></div>
+            <a class="place" href="tel:+917892571025">+91 78925 71025</a>
+          </div>
+          <footer>
+            © 2026 Shama Patwardhan<a href="#home">Back to top<i data-lucide="arrow-up"></i></a>
+          </footer>
+        </div>
+      </section>
+    </main>
+    <dialog id="world" aria-label="Shama’s 3D world"></dialog>
+    <dialog id="detail" aria-labelledby="detail-title">
+      <button class="close" aria-label="Close"><i data-lucide="x"></i></button>
+      <div id="content"></div>
+    </dialog>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

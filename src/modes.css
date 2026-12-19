@@ -1,0 +1,503 @@
+#world .modes {
+  position: absolute;
+  display: flex;
+  z-index: 3;
+  gap: 7px;
+  align-items: center;
+}
+#world .modes {
+  top: 93px;
+  left: 24px;
+}
+#world .modes button {
+  color: var(--cream);
+  border: var(--edge);
+  box-shadow: var(--lift);
+  background: var(--glass);
+  border-radius: 13px;
+  font-size: 13px;
+  font-weight: 600;
+  backdrop-filter: blur(13px);
+}
+#world .modes button {
+  display: flex;
+  position: static;
+  gap: 7px;
+  align-items: center;
+  padding: 12px 14px;
+}
+#world .modes .story-toggle,
+#world .modes button:hover {
+  background: var(--gold);
+  color: #191b22;
+}
+#world .modes .story-toggle[hidden] {
+  display: none;
+}
+#world .task {
+  top: 150px;
+}
+#world:has(.task:not([hidden])) .modes {
+  top: 91px;
+}
+#world .chart:not(.large) .pin,
+.chart.large .pin {
+  width: 14%;
+  height: 14%;
+}
+.chart:not(.large) .you {
+  width: 10%;
+}
+#world .pin svg {
+  width: 78%;
+  height: 78%;
+}
+#world .guide {
+  animation: teach 6.5s both;
+  bottom: 118px;
+}
+@keyframes teach {
+  0%,
+  100% {
+    opacity: 0;
+    translate: 0 8px;
+  }
+  6%,
+  89% {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+#world.arrival .modes,
+#world.focus-mode .modes {
+  display: none;
+}
+#world .guide {
+  left: 50%;
+  right: auto;
+  translate: none;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 95%;
+  display: flex;
+  white-space: normal;
+  flex-wrap: wrap;
+}
+#world .guide[hidden] {
+  display: none;
+}
+#world .hint {
+  animation: fade-instruction 7s forwards;
+  pointer-events: none;
+}
+@keyframes fade-instruction {
+  85% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+#world .tether {
+  bottom: 59px;
+}
+
+#world {
+  --paper: #fbf8f2;
+  --ink: #211f1c;
+  background: var(--paper);
+  --gold: #f6f5f1;
+  --cream: #fafafa;
+}
+#world:not(.indoors) :is(.room-tags, .room-info, .outside),
+#world.indoors
+  :is(
+    .hud,
+    .modes,
+    .portrait,
+    .jump,
+    .aim,
+    .marker,
+    .guide,
+    .tether,
+    .hint,
+    .shortcuts,
+    .task,
+    .cancel-route,
+    .door-prompt
+  ) {
+  display: none !important;
+}
+#world .curtain {
+  position: absolute;
+  inset: 0;
+  background: #101010;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 7;
+}
+#world :is(.room-tags, .room-info, .outside, .door-prompt) {
+  position: absolute;
+  z-index: 3;
+  border: var(--edge);
+  background: var(--glass);
+  color: var(--cream);
+  box-shadow: var(--lift);
+  border-radius: 14px;
+  padding: 14px 19px;
+  font-size: 13px;
+  font-weight: 600;
+  backdrop-filter: blur(12px);
+}
+#world :is(.outside, .room-info) {
+  left: 24px;
+  top: 24px;
+}
+#world .room-info {
+  top: 90px;
+  pointer-events: none;
+  display: grid;
+  gap: 6px;
+}
+.room-info small {
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font-size: 9px;
+  color: #dedede;
+}
+.room-info strong {
+  font: italic 28px Georgia;
+}
+.room-info span {
+  font-size: 11px;
+  font-weight: 400;
+}
+#world :is(.door-prompt, .room-tags) {
+  bottom: 26px;
+  left: 50%;
+  translate: -50% 0;
+  white-space: nowrap;
+}
+#world .room-tags {
+  display: flex;
+  gap: 3px;
+  padding: 6px;
+}
+#world .room-tags button {
+  padding: 12px 18px;
+  border-radius: 9px;
+  color: white;
+}
+#world .door-prompt,
+#world .room-tags button:is(:hover, :focus-visible),
+#world .outside:hover {
+  background: white;
+  color: #151515;
+}
+#world .door-prompt {
+  bottom: 80px;
+}
+#world .guide {
+  pointer-events: none;
+}
+@media (max-width: 960px), (pointer: coarse) {
+  #world .modes,
+  #world:has(.task:not([hidden])) .modes {
+    top: 73px;
+    left: 12px;
+    gap: 5px;
+  }
+  #world .modes button {
+    font-size: 11px;
+    padding: 10px 11px;
+  }
+  #world .task {
+    top: 119px;
+  }
+  #world .guide {
+    bottom: 178px;
+    justify-content: center;
+    font-size: 10px;
+  }
+  #world .guide span {
+    display: block;
+    border: 0;
+    margin: 0;
+    padding: 0;
+  }
+  #world .tether {
+    bottom: 91px;
+  }
+  #world :is(.outside, .room-info) {
+    top: 12px;
+    left: 12px;
+    padding: 12px 14px;
+  }
+  #world .room-info {
+    top: 70px;
+  }
+  #world .room-info strong {
+    font-size: 22px;
+  }
+  #world .room-tags {
+    bottom: 12px;
+  }
+  #world .room-tags button {
+    padding: 10px 2.2vw;
+    font-size: 12px;
+  }
+  #world.indoors .stick {
+    bottom: 86px;
+  }
+  #world .door-prompt {
+    bottom: 182px;
+  }
+  #world.indoors .interact {
+    bottom: 114px;
+  }
+}
+@media (max-height: 530px) {
+  #world .guide {
+    bottom: 16px;
+    width: 45vw;
+  }
+  #world .room-info {
+    display: none;
+  }
+  #world .door-prompt {
+    bottom: 64px;
+  }
+  #world.indoors .interact {
+    bottom: 74px;
+  }
+}
+#world .entrance {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  height: 32px;
+  width: 32px;
+  border-radius: 50%;
+  background: #161616ca;
+  border: 1px solid #fff9;
+  box-shadow: 0 2px 7px #0005;
+  color: white;
+  display: grid;
+  place-items: center;
+}
+#world .entrance svg {
+  height: 16px;
+  width: 16px;
+}
+#world .entrance:is(:hover, :focus-visible) {
+  background: white;
+  color: black;
+}
+#world.indoors .entrance,
+#world .entrance[hidden] {
+  display: none;
+}
+/* The opening reads as an illustrated title page. The actual city and
+   animated model stay visible to the right of the text. */
+#world > :not(canvas):not(.brief) {
+  filter: grayscale(1);
+}
+#world.arrival :is(.hud, .shortcuts, .portrait) {
+  display: none;
+}
+#world.arrival .world-tools {
+  background: transparent;
+  box-shadow: none;
+  border: 0;
+  backdrop-filter: none;
+  right: 3.4vw;
+}
+#world.arrival .world-tools button {
+  color: #181716;
+  background: rgba(250, 248, 243, 0.9);
+  border: 1px solid #26231f75;
+  border-radius: 30px;
+}
+#world .brief {
+  background: linear-gradient(90deg, #fcf9f5f5 0%, #fcf9f5ef 34%, #fcf9f500 54%);
+  padding: 1dvh 0 0 7vw;
+  color: var(--ink);
+}
+#world .brief p,
+#world .brief small {
+  text-shadow:
+    0 0 3px #fcf9f5,
+    0 0 7px #fcf9f5;
+}
+#world .brief .type {
+  color: #403932;
+  letter-spacing: 0.21em;
+}
+#world .brief .type:before {
+  height: 1px;
+  width: 34px;
+}
+#world .brief h2 {
+  color: var(--ink);
+  font-size: clamp(70px, min(10.45vw, 15.6dvh), 172px);
+  margin: 4dvh 0 3dvh;
+}
+#world .brief em {
+  color: var(--ink);
+}
+#world .brief p {
+  color: #302b27;
+  max-width: min(36vw, 400px);
+  font: 460 clamp(14px, 1.14vw, 18px)/1.56 Inter;
+  margin: 0 0 3.4dvh;
+}
+#world .brief small {
+  color: #413e37;
+  font-size: 12px;
+  margin-top: 2.6dvh;
+}
+#world .brief .launch-actions button {
+  color: var(--paper);
+  background: var(--ink);
+  border: 1px solid var(--ink);
+  box-shadow: none;
+  border-radius: 4px;
+}
+#world .brief .launch-actions .free {
+  color: var(--ink);
+  background: var(--paper);
+}
+#world .brief .launch-actions button:hover {
+  box-shadow: 3px 4px 0 #22191540;
+}
+#world.arrival .brief:before {
+  position: absolute;
+  top: 4.6dvh;
+  left: 7vw;
+  content: 'Shama Patwardhan';
+  font: italic 21px Georgia;
+  letter-spacing: -0.025em;
+}
+@media (max-aspect-ratio: 5/4) and (min-aspect-ratio: 83/100) {
+  #world .brief {
+    padding-left: 5vw;
+    background: linear-gradient(90deg, #fcf9f5f9 0%, #fcf9f5ef 40%, #fcf9f500 59%);
+  }
+  #world.arrival .brief:before {
+    left: 5vw;
+  }
+  #world .brief p {
+    max-width: 41vw;
+    font-size: 13px;
+  }
+  #world .launch-actions button {
+    font-size: 12px;
+    padding: 13px 11px;
+  }
+}
+@media (max-aspect-ratio: 83/100) {
+  #world .brief {
+    justify-content: flex-end;
+    padding: 0 6.5vw 5.2dvh;
+    background: linear-gradient(0deg, #fcf9f5 0%, #fcf9f5fc 32%, #fcf9f500 55%);
+  }
+  #world.arrival .brief:before {
+    font-size: 17px;
+    top: 3.8dvh;
+    left: 6vw;
+  }
+  #world .brief h2 {
+    font-size: min(11.2vw, 7.6dvh);
+    margin: 1.6dvh 0;
+  }
+  #world .brief h2 br {
+    display: none;
+  }
+  #world .brief em {
+    margin-left: 0.18em;
+  }
+  #world .brief p {
+    max-width: 420px;
+    font-size: clamp(12px, 1.66dvh, 16px);
+    margin-bottom: 2.2dvh;
+  }
+  #world .brief small {
+    margin-top: 1.8dvh;
+    font-size: 11px;
+  }
+  #world .brief .type {
+    font-size: 9px;
+  }
+}
+@media (max-height: 520px) {
+  #world.arrival .brief:before,
+  #world .brief small {
+    display: none;
+  }
+  #world .brief p {
+    font-size: 12px;
+    line-height: 1.4;
+  }
+  #world .brief h2 {
+    font-size: 13.6dvh;
+  }
+  #world .launch-actions button {
+    font-size: 11px;
+    padding: 10px;
+  }
+}
+#world .marker span,
+#world .door-prompt,
+#world .tether,
+#world .modes .story-toggle {
+  background: #fbf9f5f7;
+  color: #201e1a;
+  border: 1px solid #23221daa;
+  box-shadow: 0 2px 5px #17151520;
+}
+#world .tether:hover,
+#world .marker:hover span,
+#world .modes .story-toggle:hover {
+  background: #25231f;
+  color: #faf7ef;
+}
+#world .marker small {
+  color: inherit;
+}
+/* Panels sit a little translucent over the print so the city reads through
+   them. The compass, the full map and hover states stay solid. */
+#world {
+  --glass: linear-gradient(115deg, #151b22b0, #22252b94);
+}
+#world .marker span,
+#world .door-prompt,
+#world .tether,
+#world .modes .story-toggle {
+  background: #fbf9f5b3;
+  backdrop-filter: blur(7px);
+}
+#world .entrance {
+  background: #1616169c;
+}
+#world .marker:hover span,
+#world .tether:hover,
+#world .modes .story-toggle:hover {
+  background: #25231f;
+}
+#world .room-tags {
+  max-width: min(94vw, 900px);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+#world .room-tags button.current {
+  background: #c8231a;
+  color: white;
+}
+/* On a phone the floor plan and the stick share the bottom edge indoors. */
+@media (max-width: 740px) {
+  #world.indoors .room-tags {
+    bottom: 196px;
+  }
+}
